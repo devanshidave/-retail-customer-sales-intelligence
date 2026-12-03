@@ -1,0 +1,18 @@
+# TEMPLATE ONLY: merge this profile into ~/.dbt/profiles.yml locally.
+# Replace the account and user placeholders before running dbt.
+# user must be the Snowflake LOGIN_NAME, not necessarily CURRENT_USER().
+retail_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "YOUR_ORGANIZATION-YOUR_ACCOUNT"
+      user: "YOUR_SNOWFLAKE_LOGIN_NAME"
+      role: SYSADMIN
+      warehouse: RETAIL_WH
+      database: RETAIL_ANALYTICS
+      schema: DBT_DEV
+      threads: 2
+      authenticator: SNOWFLAKE_JWT
+      private_key_path: "{{ env_var('DBT_PRIVATE_KEY_PATH') }}"
+      private_key_passphrase: "{{ env_var('DBT_ENV_SECRET_KEY_PASSPHRASE') }}"

@@ -79,3 +79,8 @@ Requires the loaded Snowflake raw table and a local connection profile.
 
 Package versions are recorded in retail_dbt/requirements-dbt.txt.
 Connection profiles and private keys remain outside this repository.
+
+## Project guides
+
+- [Reproduction instructions](docs/REPRODUCE.md)
+- [Design decisions and fundamental concepts](docs/DESIGN_DECISIONS.md)
