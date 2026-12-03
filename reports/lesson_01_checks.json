@@ -1,0 +1,27 @@
+{
+  "rows": 541909,
+  "columns": 8,
+  "missing_values": {
+    "InvoiceNo": 0,
+    "StockCode": 0,
+    "Description": 1454,
+    "Quantity": 0,
+    "InvoiceDate": 0,
+    "UnitPrice": 0,
+    "CustomerID": 135080,
+    "Country": 0
+  },
+  "date_min": "2010-12-01 08:26:00",
+  "date_max": "2011-12-09 12:50:00",
+  "first_invoice": "536365",
+  "first_invoice_lines": 7,
+  "first_invoice_units": 40,
+  "cancel_flag_rows": 9288,
+  "negative_quantity_rows": 10624,
+  "exact_duplicate_extra_rows": 5268,
+  "validation": {
+    "method": "Python cells executed in order, in process; expressions captured as notebook outputs",
+    "reason": "Kernel TCP sockets unavailable in authoring environment",
+    "code_cells_executed": 8
+  }
+}

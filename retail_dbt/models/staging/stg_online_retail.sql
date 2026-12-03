@@ -1,0 +1,19 @@
+{{ config(materialized='view') }}
+
+SELECT
+    INVOICENO AS INVOICE_NO,
+    STOCKCODE AS STOCK_CODE,
+    DESCRIPTION,
+
+    TRY_TO_DECIMAL(QUANTITY, 38, 6) AS QUANTITY,
+
+    TRY_TO_TIMESTAMP_NTZ(
+        INVOICEDATE, 'YYYY-MM-DD HH24:MI:SS'
+    ) AS INVOICE_DATE,
+
+    TRY_TO_DECIMAL(UNITPRICE, 38, 6) AS UNIT_PRICE,
+
+    NULLIF(CUSTOMERID, '') AS CUSTOMER_ID,
+    COUNTRY
+
+FROM {{ source('retail_raw', 'online_retail') }}

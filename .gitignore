@@ -1,0 +1,19 @@
+.DS_Store
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+.env
+.env.*
+profiles.yml
+*.pem
+*.p8
+# Keep original large workbook out of Git; download using DATA_SOURCES.md.
+data/raw/*.xlsx
+
+# Original data is downloadable using DATA_SOURCES.md.
+data/raw/
+
+# Generated dbt files can be recreated.
+**/target/
+**/logs/
+**/dbt_packages/

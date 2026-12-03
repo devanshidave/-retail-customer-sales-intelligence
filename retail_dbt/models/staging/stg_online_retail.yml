@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_online_retail
+    description: >
+      Typed invoice-line records from the raw retail source.
+      Preserves all source rows before classification or deduplication.
+
+    columns:
+      - name: invoice_no
+        description: Invoice identifier; repeated across product lines.
+        data_tests:
+          - not_null
+
+      - name: quantity
+        description: Recorded quantity, including negative adjustments.
+        data_tests:
+          - not_null
+
+      - name: unit_price
+        description: Recorded unit price in pounds sterling.
+        data_tests:
+          - not_null
+
+      - name: invoice_date
+        description: Source invoice timestamp without timezone information.
+        data_tests:
+          - not_null

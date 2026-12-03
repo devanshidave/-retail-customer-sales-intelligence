@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: sales_candidate_lines
+    description: >
+      One row per distinct sale-candidate line.
+      Includes positive-quantity, positive-price records without a
+      C-prefixed invoice number. Retains one copy of identical lines
+      under our documented duplicate assumption.
+      Missing customer IDs remain eligible for sales analysis.
+      Cancellations, zero-price records and bad-debt adjustments
+      are excluded. This is not accounting-recognized net revenue.
+
+    columns:
+      - name: invoice_no
+        description: Invoice identifier; multiple lines can share it.
+
+      - name: line_amount_gbp
+        description: Recorded quantity multiplied by unit price in GBP.

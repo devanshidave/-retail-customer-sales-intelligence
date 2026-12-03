@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: monthly_sales
+    description: >
+      Monthly sale-candidate value, invoice count and average invoice value.
+      Excludes cancellations and adjustments.
+      December 2011 contains only a partial month.
+
+    columns:
+      - name: month_start
+        description: First calendar day of the invoice month.
+        data_tests:
+          - not_null
+          - unique

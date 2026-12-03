@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: retail_raw
+    database: RETAIL_ANALYTICS
+    schema: RAW
+    tables:
+      - name: online_retail
+        identifier: ONLINE_RETAIL
