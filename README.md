@@ -1,42 +1,81 @@
 # Retail Customer & Sales Intelligence
 
-Devanshi Dave's guided portfolio project. **Current checkpoint: Lesson 1, source inspection.** Snowflake, dbt models, dashboards, forecasting, AI analysis and publication are future work.
+A hands-on portfolio project by Devanshi Dave, combining Python
+exploration with a tested Snowflake and dbt transformation workflow.
 
-## Start
+## Business question
 
-First check your Mac using `python3 --version` and `git --version` and share the results with your learning guide. These instructions target Python 3.11+. Resolve a missing or older Python installation before installing dependencies.
+Did November 2011 sales growth reflect more invoices, higher average
+invoice value, or both?
 
-Open `data/samples/first_15_lines.csv` to see a small, intentionally selected source preview. For analysis always use the full workbook; this preview is not representative of the whole dataset.
+## Implemented
 
-## Once Python is verified
+- Python investigation of missing values, cancellations and adjustments.
+- Snowflake ingestion and reconciliation against the source records.
+- Four connected dbt models, eight data tests and generated documentation.
+- Monthly analysis and Python trend charts.
 
-In Terminal, type `cd `, drag the extracted `retail_customer_sales` folder into the Terminal window, and press Return. Run these lines separately:
+Tableau reporting and further business analysis are planned extensions.
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python -m jupyterlab
-```
+## Data
 
-The virtual environment keeps this project's packages together. JupyterLab opens a local notebook interface. Open `notebooks/01_understand_the_data.ipynb`. Use Shift+Enter to run each code cell, top to bottom. Restart the kernel and run all cells to check reproducibility after editing.
+UCI Online Retail: 541,909 transaction lines covering December 1, 2010
+through December 9, 2011.
 
-## Included
+Source: https://doi.org/10.24432/C5BW33
+License: CC BY 4.0. See DATA_SOURCES.md for attribution and download details.
 
-- `data/raw/online_retail.xlsx`: original workbook, unchanged.
-- `data/samples/first_15_lines.csv`: teaching preview.
-- `notebooks/01_understand_the_data.ipynb`: executed walkthrough with saved outputs.
-- `docs/lesson_01.md`: first business case and exercise.
-- `DATA_SOURCES.md`: attribution, retrieval details and checksum.
-- `reports/lesson_01_checks.json`: reproducibility evidence from the full workbook.
+## Transformation workflow
 
-## Build direction
+| Model | Responsibility |
+|---|---|
+| stg_online_retail | Types and consistent field names |
+| stg_online_retail_classified | Record classification and line values |
+| sales_candidate_lines | Sales eligibility and duplicate policy |
+| monthly_sales | Monthly value, invoice count and average invoice value |
 
-Python inspection -> Snowflake SQL -> dbt transformations and tests -> Tableau dashboard -> GitHub case study. Forecasting, an evaluated AI brief and Databricks are later extensions.
+The existing raw Snowflake table is declared as a dbt source.
+Development models currently build as views in DBT_DEV.
 
-Keep source data unchanged. Do not delete missing customer IDs, negative quantities or duplicate-looking records before defining their analytical meaning. Do not claim profit without cost data or causal price effects from observed sales alone.
+## Reporting decisions
 
-## Validation status
+- Sale candidates have positive quantity and price and no C-prefixed invoice.
+- Cancellations, zero-price records and bad-debt adjustments are excluded.
+- Retain one copy per identical sale-candidate row. This assumes repeated
+  copies are duplicates; the source lacks a unique line identifier.
+- Missing customer IDs remain eligible for sales reporting.
+- December 2011 is incomplete and excluded from full-month trend charts.
+- Reported sale-candidate value is not accounting-recognized net revenue.
 
-The Python code cells were checked sequentially in an in-process interpreter, with outputs saved to the notebook. A standard Jupyter kernel could not start in the authoring environment because kernel networking was restricted. Notebook schema validation passed. A rendered visual check was unavailable because the browser executable was absent. Opening the notebook in local JupyterLab and choosing Restart Kernel and Run All Cells remains the interactive execution/display check. The setup commands above provide that path.
+## Reconciled results
+
+| Measure | Result |
+|---|---:|
+| Retained sale-candidate lines | 524,878 |
+| Distinct sale-candidate invoices | 19,960 |
+| Sale-candidate value | £10,642,110.80 |
+
+From October to November 2011:
+- Sale-candidate value increased 30.63%.
+- Invoice count increased 35.74%.
+- Average invoice value decreased 3.76%.
+
+Higher invoice volume outweighed lower average invoice value.
+The cause of the volume increase has not been established.
+
+## Validation
+
+Eight retail data tests cover required fields, classification row-count
+preservation, the fixed Python baseline, and monthly-key completeness
+and uniqueness.
+
+## Running the configured dbt project
+
+Requires the loaded Snowflake raw table and a local connection profile.
+
+1. Activate the dbt-retail environment.
+2. Enter the retail_dbt folder.
+3. Run `dbt build --select +monthly_sales`.
+
+Package versions are recorded in retail_dbt/requirements-dbt.txt.
+Connection profiles and private keys remain outside this repository.
