@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: monthly_country_sales
+    description: >
+      Monthly sales metrics by country, using deduplicated
+      sale-candidate lines. Excludes cancellations and adjustments.
+      Only country-month combinations with qualifying sales appear.
+      December 2011 is incomplete because the source ends on December 9.
+
+    columns:
+      - name: month_start
+        description: First calendar day of the invoice month.
+
+      - name: country
+        description: Customer country as recorded in the source.
+
+      - name: sales_value_gbp
+        description: >
+          Sum of quantity multiplied by unit price, in GBP.
+          Includes sales with missing customer IDs.
+
+      - name: invoice_count
+        description: >
+          Distinct invoice numbers within this country and month.
+          Do not assume counts are additive across countries
+          without checking whether invoices span countries.
+
+      - name: avg_invoice_value_gbp
+        description: >
+          Sales value divided by distinct invoice count.
+          Country averages must not be averaged directly
+          to calculate the overall average invoice value.
