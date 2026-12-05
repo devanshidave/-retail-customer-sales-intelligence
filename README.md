@@ -11,6 +11,11 @@ Compare monthly sales value, invoice count and average invoice value
 by country. Includes calendar-aware month-over-month sales growth.
 All monetary values are in GBP.
 
+[Explore country growth contributions](https://public.tableau.com/app/profile/devanshi2453/viz/RetailSalesperformancedashboard/CountrygrowthContribution)
+
+UK sales increased £384.5K from October to November 2011,
+while other countries collectively declined £31.9K.
+The overall sales increase was £352.6K.
 ## Business question
 
 Did November 2011 sales growth reflect more invoices, higher average
@@ -20,7 +25,7 @@ invoice value, or both?
 
 - Python investigation of missing values, cancellations and adjustments.
 - Snowflake ingestion and reconciliation against the source records.
-- Four connected dbt models, eight data tests and generated documentation.
+- Five connected dbt models, ten data tests and generated documentation..
 - Monthly analysis and Python trend charts.
 
 - Published Tableau Public dashboard with country filtering.
