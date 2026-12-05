@@ -3,6 +3,14 @@
 A hands-on portfolio project by Devanshi Dave, combining Python
 exploration with a tested Snowflake and dbt transformation workflow.
 
+## Interactive dashboard
+
+[Explore the Tableau Public dashboard](https://public.tableau.com/app/profile/devanshi2453/viz/RetailSalesperformancedashboard/SalesperformanceOverview)
+
+Compare monthly sales value, invoice count and average invoice value
+by country. Includes calendar-aware month-over-month sales growth.
+All monetary values are in GBP.
+
 ## Business question
 
 Did November 2011 sales growth reflect more invoices, higher average
@@ -15,7 +23,9 @@ invoice value, or both?
 - Four connected dbt models, eight data tests and generated documentation.
 - Monthly analysis and Python trend charts.
 
-Tableau reporting and further business analysis are planned extensions.
+- Published Tableau Public dashboard with country filtering.
+
+Further business analysis is a planned extension.
 
 ## Data
 
