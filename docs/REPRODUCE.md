@@ -75,10 +75,12 @@ Enter the absolute private-key path and its passphrase at the prompts, not in co
 ```bash
 cd retail_dbt
 dbt debug
-dbt build --select +monthly_sales
+dbt build
 ```
 
-The selective build includes our four retail models and eight associated tests. Starter example models are still present in the project and are outside this selection; they are not part of the retail analysis. All four retail outputs are views in `RETAIL_ANALYTICS.DBT_DEV`.
+The full build includes six retail view models and eleven data tests.
+Starter example models have been removed. All six outputs are views
+in RETAIL_ANALYTICS.DBT_DEV.
 
 Expected sales-line totals: 524,878 lines; 19,960 distinct invoices; GBP 10,642,110.80. The snapshot test applies only to this fixed source and agreed sales definition. If the dataset changes, validate a new baseline independently.
 
@@ -102,4 +104,5 @@ Open http://localhost:8080 and inspect monthly_sales and its upstream lineage. T
 
 ## Validation limits
 
-The original pipeline's saved execution log shows four retail view models and eight data tests completed successfully. These reproduction files package the reviewed setup and export steps; the SQL setup has not been replayed against a second fresh Snowflake account by the authoring assistant. Authentication and account privileges remain environment-specific prerequisites. Data tests cover defined rules, not every possible accounting or data-quality issue.
+The latest user-provided build output shows six view models and
+eleven data tests completed successfully. These reproduction files package the reviewed setup and export steps; the SQL setup has not been replayed against a second fresh Snowflake account by the authoring assistant. Authentication and account privileges remain environment-specific prerequisites. Data tests cover defined rules, not every possible accounting or data-quality issue.
