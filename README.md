@@ -47,15 +47,20 @@ Further business analysis is a planned extension.
 
 ## AI-assisted business briefing
 
-Created a fixed evidence snapshot from validated SQL results and used
-it to ground a ChatGPT business brief.
+Python extracts monthly sales, country contributions and customer
+metrics from Snowflake, then validates selected arithmetic relationships
+before assembling an evidence file.
 
-- Versioned prompts constrain figures, definitions and unsupported claims.
-- Manual reviews assess numerical accuracy and insufficient-evidence handling.
-- Python checks eight arithmetic and range conditions.
-- A deliberately incorrect growth percentage was rejected.
+- Encrypted key-pair authentication keeps credentials outside the repository.
+- Eight Python checks assess arithmetic consistency and value ranges.
+- Versioned prompts constrain the brief's facts, definitions and claims.
+- Manual reviews evaluate generated briefs and insufficient-evidence handling.
 
-This is a manually operated experiment, not an automated LLM pipeline.
+Extraction and validation are scripted. ChatGPT submission and review
+remain manual; no LLM API or scheduler is configured.
+Some source definitions and limitations remain fixed snapshot metadata.
+
+[Workflow and reproduction instructions](docs/AI_WORKFLOW.md)
 
 [Evidence and evaluation records](reports/ai/)
 
