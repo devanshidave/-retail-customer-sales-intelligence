@@ -16,6 +16,13 @@ All monetary values are in GBP.
 UK sales increased £384.5K from October to November 2011,
 while other countries collectively declined £31.9K.
 The overall sales increase was £352.6K.
+
+[Explore customer purchase patterns](https://public.tableau.com/app/profile/devanshi2453/viz/RetailSalesperformancedashboard/CustomerPurchsaeOverview)
+
+Among 4,338 identifiable customers, 65.58% placed at least two
+qualifying invoices and accounted for 93.09% of identified sales.
+Groups reflect the full observed period, not customer retention
+or lifetime value.
 ## Business question
 
 Did November 2011 sales growth reflect more invoices, higher average
