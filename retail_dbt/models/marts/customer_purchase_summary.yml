@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: customer_purchase_summary
+    description: >
+      One row per identifiable customer with qualifying sales.
+      Uses deduplicated sale-candidate lines across the full
+      observed period. Excludes missing customer IDs.
+      Metrics describe observed purchasing, not retention
+      or lifetime value.
+
+    columns:
+      - name: customer_id
+        description: Customer identifier and model grain.
+
+      - name: first_observed_purchase_at
+        description: Earliest qualifying invoice timestamp in this dataset.
+
+      - name: last_observed_purchase_at
+        description: Latest qualifying invoice timestamp in this dataset.
+
+      - name: invoice_count
+        description: Number of distinct qualifying invoices.
+
+      - name: sales_value_gbp
+        description: Total qualifying sales value in GBP, before cancellations.
+
+      - name: avg_invoice_value_gbp
+        description: Qualifying sales value divided by distinct invoice count.
+
+      - name: is_repeat_customer
+        description: >
+          True for customers with at least two distinct qualifying
+          invoices during the observed period, including invoices
+          placed on the same day.
