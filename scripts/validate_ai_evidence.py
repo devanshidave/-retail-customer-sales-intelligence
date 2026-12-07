@@ -17,8 +17,8 @@ def rounded(value):
     return value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
 
-def main():
-    data = json.loads(PATH.read_text(encoding="utf-8"))
+def main(path=PATH):
+    data = json.loads(path.read_text(encoding="utf-8"))
     sales = data["monthly_comparison"]
     countries = data["country_contributions"]
     customers = data["identified_customers"]

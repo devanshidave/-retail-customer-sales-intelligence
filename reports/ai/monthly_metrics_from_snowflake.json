@@ -1,0 +1,16 @@
+{
+  "extracted_at_utc": "2026-12-07T21:58:03.891952+00:00",
+  "source_relation": "RETAIL_ANALYTICS.DBT_DEV.MONTHLY_SALES",
+  "snowflake_query_id": "01c8eb66-010a-5f63-0013-b57a0006d09a",
+  "currency": "GBP",
+  "monthly_comparison": {
+    "baseline_month": "2011-10",
+    "comparison_month": "2011-11",
+    "october_sales_gbp": "1151263.73",
+    "november_sales_gbp": "1503866.78",
+    "sales_change_gbp": "352603.05",
+    "sales_change_pct": 30.63,
+    "invoice_count_change_pct": 35.74,
+    "average_invoice_value_change_pct": -3.76
+  }
+}
