@@ -75,6 +75,8 @@ License: CC BY 4.0. See DATA_SOURCES.md for attribution and download details.
 | stg_online_retail_classified | Record classification and line values |
 | sales_candidate_lines | Sales eligibility and duplicate policy |
 | monthly_sales | Monthly value, invoice count and average invoice value |
+| monthly_country_sales | Monthly sales and invoice metrics by country |
+| customer_purchase_summary | Purchase frequency and observed sales per identifiable customer |
 
 The existing raw Snowflake table is declared as a dbt source.
 Development models currently build as views in DBT_DEV.
@@ -107,9 +109,9 @@ The cause of the volume increase has not been established.
 
 ## Validation
 
-Eight retail data tests cover required fields, classification row-count
-preservation, the fixed Python baseline, and monthly-key completeness
-and uniqueness.
+Eleven dbt data tests cover required fields, classification row-count
+preservation, the fixed Python baseline, monthly and customer key
+integrity, and reconciliation of country sales to monthly totals.
 
 ## Running the configured dbt project
 
@@ -117,7 +119,7 @@ Requires the loaded Snowflake raw table and a local connection profile.
 
 1. Activate the dbt-retail environment.
 2. Enter the retail_dbt folder.
-3. Run `dbt build --select +monthly_sales`.
+3. Run `dbt build` to build all six models and run all eleven tests.
 
 Package versions are recorded in retail_dbt/requirements-dbt.txt.
 Connection profiles and private keys remain outside this repository.
