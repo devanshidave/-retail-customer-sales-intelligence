@@ -11,6 +11,8 @@ exploration with a tested Snowflake and dbt transformation workflow.
 
 [Explore the Tableau Public dashboard](https://public.tableau.com/app/profile/devanshi2453/viz/RetailSalesperformancedashboard/SalesperformanceOverview)
 
+![Sales Performance Overview dashboard](reports/sales_performance_overview.png)
+
 Compare monthly sales value, invoice count and average invoice value
 by country. Includes calendar-aware month-over-month sales growth.
 All monetary values are in GBP.
