@@ -32,7 +32,7 @@ invoice value, or both?
 
 - Python investigation of missing values, cancellations and adjustments.
 - Snowflake ingestion and reconciliation against the source records.
-- Five connected dbt models, ten data tests and generated documentation..
+- Six connected dbt models, eleven data tests and generated documentation.
 - Monthly analysis and Python trend charts.
 
 - Published Tableau Public dashboard with country filtering.
