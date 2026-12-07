@@ -3,6 +3,10 @@
 A hands-on portfolio project by Devanshi Dave, combining Python
 exploration with a tested Snowflake and dbt transformation workflow.
 
+## Business case study
+
+[Read the findings, recommendations and limitations](docs/CASE_STUDY.md)
+
 ## Interactive dashboard
 
 [Explore the Tableau Public dashboard](https://public.tableau.com/app/profile/devanshi2453/viz/RetailSalesperformancedashboard/SalesperformanceOverview)
