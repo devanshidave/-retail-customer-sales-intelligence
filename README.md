@@ -43,6 +43,20 @@ invoice value, or both?
 
 Further business analysis is a planned extension.
 
+## AI-assisted business briefing
+
+Created a fixed evidence snapshot from validated SQL results and used
+it to ground a ChatGPT business brief.
+
+- Versioned prompts constrain figures, definitions and unsupported claims.
+- Manual reviews assess numerical accuracy and insufficient-evidence handling.
+- Python checks eight arithmetic and range conditions.
+- A deliberately incorrect growth percentage was rejected.
+
+This is a manually operated experiment, not an automated LLM pipeline.
+
+[Evidence and evaluation records](reports/ai/)
+
 ## Data
 
 UCI Online Retail: 541,909 transaction lines covering December 1, 2010
